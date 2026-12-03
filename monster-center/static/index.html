@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interdimensional Monster Center</title>
+  <meta name="description" content="Register, feed, train and battle monsters from other dimensions.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231c2144'/%3E%3Ccircle cx='32' cy='36' r='16' fill='%23ff6a2b'/%3E%3Ccircle cx='26' cy='32' r='4' fill='%23fff'/%3E%3Ccircle cx='38' cy='32' r='4' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/art.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#view">Skip to content</a>
+  <div class="shell">
+    <aside class="rail">
+      <div class="brand">
+        <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true">
+          <circle cx="24" cy="24" r="22" fill="none" stroke="#ff6a2b" stroke-width="3" stroke-dasharray="4 5"/>
+          <circle cx="24" cy="27" r="12" fill="#ffd23f"/><circle cx="19.5" cy="24" r="3.4" fill="#fff"/><circle cx="28.5" cy="24" r="3.4" fill="#fff"/>
+          <circle cx="19.5" cy="24.4" r="1.6" fill="#1c2144"/><circle cx="28.5" cy="24.4" r="1.6" fill="#1c2144"/>
+          <path d="M20 31 Q24 34.5 28 31" fill="none" stroke="#1c2144" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <div class="brand-name">Interdimensional <br>Monster Center</div>
+      </div>
+      <nav id="nav" aria-label="Main menu"></nav>
+      <p class="rail-foot">Press 1 to 9, or 0 for Exit, to jump between menu items.</p>
+    </aside>
+
+    <div class="content">
+      <header class="top">
+        <div class="heading">
+          <h1 id="title">Monster Center</h1>
+          <p id="about"></p>
+        </div>
+        <div class="top-right">
+          <div id="stockline" class="stockline" aria-label="Stock"></div>
+          <div class="daybadge">Day <b id="day">1</b></div>
+          <button id="newday" class="btn primary" type="button">New day</button>
+        </div>
+      </header>
+      <main id="view" tabindex="-1"><p class="muted">Opening the center…</p></main>
+    </div>
+  </div>
+
+  <div id="toasts" aria-live="polite"></div>
+  <dialog id="event" aria-label="Strange event"></dialog>
+  <dialog id="confirm" aria-label="Confirm">
+    <form method="dialog">
+      <p></p>
+      <div class="btnrow"><button value="no" class="btn ghost">Cancel</button><button value="yes" class="btn warn">Continue</button></div>
+    </form>
+  </dialog>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

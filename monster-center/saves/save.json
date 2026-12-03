@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "saved_at": "2026-11-13T10:55:46+00:00",
+  "state": {
+    "day": 9,
+    "inventory": {
+      "food": 90,
+      "medicine": 100,
+      "energy_cells": 100,
+      "training_chips": 100,
+      "mutation_serum": 100
+    },
+    "monsters": [
+      {
+        "id": "M001",
+        "name": "bob",
+        "species": "Quantum Hamster",
+        "dimension": "7B",
+        "age": 42,
+        "health": 87,
+        "energy": 51,
+        "hunger": 18,
+        "intelligence": 102,
+        "strength": 19,
+        "mood": "Curious",
+        "abilities": [
+          "Teleportation",
+          "Time Travel"
+        ],
+        "skin": "default"
+      },
+      {
+        "id": "M004",
+        "name": "mimic_slime",
+        "species": "Adaptive Slime",
+        "dimension": "4S",
+        "age": 6,
+        "health": 95,
+        "energy": 80,
+        "hunger": 91,
+        "intelligence": 76,
+        "strength": 31,
+        "mood": "Curious",
+        "abilities": [
+          "Shape Shift",
+          "Ability Copy"
+        ],
+        "skin": "default"
+      },
+      {
+        "id": "M005",
+        "name": "void_rooster",
+        "species": "Cosmic Bird",
+        "dimension": "9A",
+        "age": 13,
+        "health": 74,
+        "energy": 100,
+        "hunger": 28,
+        "intelligence": 67,
+        "strength": 61,
+        "mood": "Aggressive",
+        "abilities": [
+          "Void Scream",
+          "Ability Suppression"
+        ],
+        "skin": "default"
+      },
+      {
+        "id": "DM001",
+        "name": "bob_copy",
+        "species": "Quantum Hamster",
+        "dimension": "7B",
+        "age": 42,
+        "health": 87,
+        "energy": 51,
+        "hunger": 18,
+        "intelligence": 102,
+        "strength": 19,
+        "mood": "Curious",
+        "abilities": [
+          "Teleportation",
+          "Time Travel"
+        ],
+        "skin": "default"
+      },
+      {
+        "id": "M006",
+        "name": "zara",
+        "species": "alien",
+        "dimension": "13c",
+        "age": 57,
+        "health": 93,
+        "energy": 78,
+        "hunger": 20,
+        "intelligence": 50,
+        "strength": 44,
+        "mood": "Curious",
+        "abilities": [
+          "Time Travel"
+        ],
+        "skin": "shadow"
+      }
+    ]
+  }
+}

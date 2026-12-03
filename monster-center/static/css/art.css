@@ -1,0 +1,117 @@
+/* Monster animation. State classes (is-eating, is-training, ...) go on .art */
+.art { display: block; position: relative; line-height: 0; }
+.art .mon { display: block; width: 100%; height: 100%; overflow: visible; }
+.m-body, .eyes, .ring, .sparkle, .twinkle, .antenna, .bulb, .drip, .ear, .arm, .tail,
+.wing, .gear, .hand-min, .hand-hr, .bubble, .tongue { transform-box: fill-box; }
+
+/* skins */
+.skin-neon .mon    { filter: drop-shadow(0 0 7px var(--glow)); }
+.skin-shadow .mon  { filter: drop-shadow(0 0 10px color-mix(in srgb, var(--glow) 65%, transparent)); }
+.skin-golden .mon  { filter: drop-shadow(0 0 8px var(--glow)); }
+.skin-golden .m-body { animation-name: bob, shimmer; animation-duration: 3s, 4s; }
+.skin-shadow .eyes .eye circle:nth-child(2),
+.skin-shadow .eyes path { filter: drop-shadow(0 0 3px var(--eye)); }
+
+/* idle */
+.m-body { transform-origin: 50% 100%; animation: bob 3s ease-in-out var(--phase, 0s) infinite; }
+.m-body.wobble { animation-name: squash; animation-duration: 2.4s; }
+.eyes { transform-origin: 50% 50%; animation: blink 5.5s var(--phase, 0s) infinite; }
+.ring  { transform-origin: 50% 50%; animation: spin 16s linear infinite; }
+.ring2 { animation-duration: 22s; animation-direction: reverse; }
+.sparkle { transform-origin: 50% 50%; animation: twinkle 2.6s ease-in-out infinite; }
+.twinkle { animation: dim 2.2s ease-in-out infinite; }
+.antenna { transform-origin: 50% 100%; animation: sway 3.2s ease-in-out infinite; }
+.antenna-r { animation-delay: -1.6s; animation-direction: reverse; }
+.bulb { transform-origin: 50% 50%; animation: pulse 1.8s ease-in-out infinite; }
+.drip { transform-origin: 50% 0; animation: drip 3s ease-in infinite; }
+.drip.d2 { animation-delay: -1s; } .drip.d3 { animation-delay: -2s; }
+.ear { transform-origin: 50% 90%; animation: wiggle 4.2s ease-in-out infinite; }
+.ear-r { animation-delay: -2s; }
+.arm { transform-origin: 50% 8%; animation: armsway 3.6s ease-in-out infinite; }
+.arm-r { animation-delay: -1.8s; animation-direction: reverse; }
+.tail { transform-origin: 20% 90%; animation: wag 1.8s ease-in-out infinite alternate; }
+.wing { transform-origin: 50% 8%; animation: flap 3.4s ease-in-out infinite; }
+.wing-r { animation-direction: reverse; }
+.gear { transform-origin: 50% 50%; animation: spin 9s linear infinite; }
+.hand-min { transform-origin: 50% 100%; animation: spin 6s linear infinite; }
+.hand-hr  { transform-origin: 0 50%; animation: spin 72s linear infinite; }
+.bubble { animation: rise 3.6s ease-in-out infinite; }
+.b2 { animation-delay: -1.2s; } .b3 { animation-delay: -2.4s; }
+
+.mouth-open, .scream { opacity: 0; }
+.tongue { transform-origin: 50% 0; animation: lick .3s ease-in-out infinite alternate; }
+
+/* actions */
+.is-eating .mouth-open, .is-hurt .mouth-open, .is-screaming .mouth-open { opacity: 1; }
+.is-eating .mouth-closed, .is-hurt .mouth-closed, .is-screaming .mouth-closed { opacity: 0; }
+.is-eating .m-body   { animation: chomp .36s ease-in-out 7; }
+.is-training .m-body { animation: hop .5s ease-in-out 4; }
+.is-training .arm    { animation: lift .5s ease-in-out 4; }
+.is-training .arm-r  { animation: lift-r .5s ease-in-out 4; }
+.is-training .wing   { animation: flap .25s ease-in-out 8; }
+.is-healing .mon     { animation: glow-heal 1.4s ease-in-out 1; }
+.is-hurt .m-body     { animation: shake .1s linear 8; }
+.is-hurt .mon        { filter: drop-shadow(0 0 12px #ff3b5c) saturate(1.3); }
+.is-hurt .scream, .is-screaming .scream { opacity: 1; animation: ping .5s ease-out infinite; }
+.is-hurt .eyes { animation: none; transform: scaleY(.35); }
+.is-escaping { animation: runoff 1.3s cubic-bezier(.5, 0, 1, .6) forwards; }
+.is-escaping .m-body { animation: scurry .16s linear infinite; }
+.is-winner .m-body { animation: victory .55s ease-in-out infinite; }
+.is-loser { transform: rotate(80deg) scale(.72); transform-origin: 50% 88%; opacity: .55; transition: transform .6s ease-in, opacity .6s; }
+.is-loser .eyes { animation: none; transform: scaleY(.15); }
+.lunge-right { animation: lunge-r .62s ease-in-out; }
+.lunge-left  { animation: lunge-l .62s ease-in-out; }
+.is-invisible .mon { opacity: .14; filter: blur(1.5px); }
+.art .mon { transition: opacity .6s, filter .4s; }
+.is-glitching .mon { animation: glitch .25s steps(2) 6; }
+.is-split { animation: split-in .7s cubic-bezier(.2, 1.2, .4, 1); }
+
+/* floating particles (food, hearts, plus signs) spawned from JS */
+.fx-layer { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+.fx { position: absolute; font-size: 1.4rem; line-height: 1; animation: float-up 1.2s ease-out forwards; }
+.fx.drop { animation: fall-in .7s cubic-bezier(.4, 0, .9, .6) forwards; }
+
+@keyframes bob { 0%, 100% { transform: translateY(0) scale(1, 1); } 50% { transform: translateY(-5px) scale(1.01, .995); } }
+@keyframes squash { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.04, .94); } }
+@keyframes shimmer { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.22) saturate(1.1); } }
+@keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.08); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes twinkle { 0%, 100% { opacity: .15; transform: scale(.5) rotate(0); } 50% { opacity: 1; transform: scale(1.1) rotate(20deg); } }
+@keyframes dim { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+@keyframes sway { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.3); } }
+@keyframes drip { 0% { transform: scaleY(.3); opacity: 0; } 15% { opacity: 1; } 70% { transform: scaleY(1.2) translateY(6px); opacity: 1; } 100% { transform: scaleY(1.3) translateY(14px); opacity: 0; } }
+@keyframes wiggle { 0%, 80%, 100% { transform: rotate(0); } 85% { transform: rotate(-10deg); } 92% { transform: rotate(8deg); } }
+@keyframes armsway { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+@keyframes wag { from { transform: rotate(-8deg); } to { transform: rotate(10deg); } }
+@keyframes flap { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-9deg); } }
+@keyframes rise { 0%, 100% { transform: translateY(0); opacity: .7; } 50% { transform: translateY(-14px); opacity: .3; } }
+@keyframes lick { from { transform: translateY(-2px) scaleY(.8); } to { transform: translateY(5px) scaleY(1.1); } }
+@keyframes chomp { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.06, .93); } }
+@keyframes hop { 0%, 100% { transform: translateY(0) scale(1, 1); } 40% { transform: translateY(-22px) scale(.96, 1.06); } 60% { transform: translateY(-22px) scale(.96, 1.06); } 85% { transform: translateY(0) scale(1.08, .9); } }
+@keyframes lift { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-70deg); } }
+@keyframes lift-r { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(70deg); } }
+@keyframes glow-heal { 0%, 100% { filter: brightness(1); } 40% { filter: brightness(1.35) drop-shadow(0 0 16px #6dffb0); } }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-7px) rotate(-2deg); } 75% { transform: translateX(7px) rotate(2deg); } }
+@keyframes ping { 0% { transform: scale(.7); opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
+@keyframes runoff { 0% { transform: translateX(0) scale(1); opacity: 1; } 20% { transform: translateX(-12%) scale(1.02); } 100% { transform: translateX(260%) scale(.7); opacity: 0; } }
+@keyframes scurry { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-7px) rotate(3deg); } }
+@keyframes victory { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-18px) rotate(3deg) scale(1.04); } }
+@keyframes lunge-r { 0%, 100% { transform: translateX(0); } 45% { transform: translateX(46%) scale(1.08); } }
+@keyframes lunge-l { 0%, 100% { transform: translateX(0); } 45% { transform: translateX(-46%) scale(1.08); } }
+@keyframes glitch { 0% { transform: translateX(-4px); filter: hue-rotate(0deg); } 50% { transform: translateX(5px) skewX(6deg); filter: hue-rotate(90deg) saturate(2); } 100% { transform: none; } }
+@keyframes split-in { 0% { transform: translateX(-60%) scale(.6); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes float-up { 0% { transform: translateY(0) scale(.6); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(-90px) scale(1.2); opacity: 0; } }
+@keyframes fall-in { 0% { transform: translateY(-70px) scale(1.1); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(20px) scale(.4); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .art *, .art { animation-duration: .001s !important; animation-iteration-count: 1 !important; }
+  .fx { display: none; }
+}
+
+/* extra states */
+.is-refusing .m-body { animation: shake .12s linear 6; }
+.is-refusing .mouth-closed { opacity: 1; }
+.is-drained .mon { filter: grayscale(.85) brightness(.88); }
+.is-evolving .m-body { animation: evolve 1.5s ease-in-out; }
+@keyframes evolve { 0%, 100% { transform: scale(1); filter: brightness(1); } 40% { transform: scale(1.18); filter: brightness(1.5) drop-shadow(0 0 18px #ffd23f); } 70% { transform: scale(1.1); } }
