@@ -1,0 +1,15 @@
+{
+  // Cloudflare deploys the website (static/) and forwards /api/* to the Python server.
+  "name": "monster-center",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./static",
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    // After deploying the Python server (see README), put its address here,
+    // for example "https://monster-center.onrender.com", then push to GitHub.
+    "BACKEND_URL": "https://YOUR-APP.onrender.com"
+  }
+}
